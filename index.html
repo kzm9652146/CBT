@@ -43,13 +43,29 @@
       <div class="card"><div class="field"><label>1. 出来事（事実だけ）</label><textarea id="c-event" placeholder="何が起きた？カメラで撮ったように書く"></textarea></div><div class="field"><label>2. 自動的に浮かんだ考え</label><textarea id="c-thought" placeholder="その瞬間、頭に浮かんだ言葉やイメージ"></textarea></div><div class="field"><label>3. 感情</label><div class="chips" id="c-emotions"><button class="chip">不安</button><button class="chip">怒り</button><button class="chip">悲しみ</button><button class="chip">恥ずかしさ</button><button class="chip">罪悪感</button><button class="chip">焦り</button></div></div><div class="field"><label>感情の強さ：<span id="c-strength-val">5</span> / 10</label><input id="c-strength" type="range" min="0" max="10" value="5" oninput="document.getElementById('c-strength-val').textContent=this.value" style="width:100%;accent-color:#6d9d8c"></div><div class="field"><label>4. その考えを裏付ける事実は？</label><textarea id="c-evidence" placeholder="実際に確認できる根拠"></textarea></div><div class="field"><label>5. 別の見方・まだ分からないことは？</label><textarea id="c-alternative" placeholder="友人が同じ状況なら何と声をかける？"></textarea></div><div class="field"><label>6. 次に試せる小さな行動</label><textarea id="c-action" placeholder="2分でできること、試せること"></textarea></div><button class="btn full" onclick="saveCBT()">思考記録を保存する</button></div>
     </div></section>
     <section class="view" id="companion"><div class="wrap"><div class="page-title">AI Companion</div><p class="page-intro">話しながら考えを整理する場所。否定せず、決めつけず、一緒に言葉にしていこう。</p><div class="notice">デモモード：現在は端末内で会話例を表示します。実際の生成AI接続は未設定です。個人情報を含む内容は、公開AI接続前に送信範囲を確認できる設計にします。</div><div class="card" style="margin-top:14px"><div class="chat" id="chat"><div class="bubble ai">こんにちは。今日は何について整理してみたい？ うまく説明できなくても大丈夫。思いつくところから話してみて。</div></div><div class="chat-input"><input id="chat-text" placeholder="今考えていることを書く…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">送信</button></div></div></div></section>
-    <section class="view" id="growth"><div class="wrap"><div class="page-title">Growth Map</div><p class="page-intro">記録は評価ではなく、パターンを見つけるための手がかり。</p><div class="grid"><div class="card"><div class="label">TOTAL RECORDS</div><div class="big" id="g-total">0</div><div class="sub">保存した振り返り</div></div><div class="card"><div class="label">AVERAGE STRESS</div><div class="big" id="g-stress">—</div><div class="sub">チェックインの平均</div></div></div><div class="card" style="margin-top:14px"><div class="label">MOOD SNAPSHOT</div><h3 style="font-size:15px">最近の気分</h3><div id="mood-bars" class="sub">記録が増えると、ここに傾向が表示されます。</div></div><div class="card" style="margin-top:14px"><div class="label">RECENT REFLECTIONS</div><h3 style="font-size:15px">最近の記録</h3><div id="records"><div class="small">まだ記録がありません。チェックインやCBTワークから始めよう。</div></div></div></div></section>
+    <section class="view" id="growth"><div class="wrap"><div class="page-title">Growth Map</div><p class="page-intro">記録は評価ではなく、パターンを見つけるための手がかり。</p><div class="grid"><div class="card"><div class="label">TOTAL RECORDS</div><div class="big" id="g-total">0</div><div class="sub">保存した振り返り</div></div><div class="card"><div class="label">AVERAGE STRESS</div><div class="big" id="g-stress">—</div><div class="sub">チェックインの平均</div></div></div><div class="card" style="margin-top:14px"><div class="label">MOOD SNAPSHOT</div><h3 style="font-size:15px">最近の気分</h3><div id="mood-bars" class="sub">記録が増えると、ここに傾向が表示されます。</div></div><div class="card" style="margin-top:14px">
+  <div class="label">7-DAY STRESS TREND</div>
+  <h3 style="font-size:15px">直近7日間のストレス推移</h3>
+  <div id="stress-trend" class="sub">記録が増えると、ここに推移が表示されます。</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="label">CBT EMOTION PATTERNS</div>
+  <h3 style="font-size:15px">CBTワークで記録した感情</h3>
+  <div id="cbt-emotion-bars" class="sub">CBTの記録が増えると、感情の傾向が表示されます。</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <div class="label">WEEKLY INSIGHT</div>
+  <h3 style="font-size:15px">今週の振り返り</h3>
+  <div id="weekly-insight" class="sub">記録をもとに、今週の傾向を整理します。</div>
+</div><div class="card" style="margin-top:14px"><div class="label">RECENT REFLECTIONS</div><h3 style="font-size:15px">最近の記録</h3><div id="records"><div class="small">まだ記録がありません。チェックインやCBTワークから始めよう。</div></div></div></div></section>
     <section class="view" id="settings"><div class="wrap"><div class="page-title">Settings</div><p class="page-intro">この初期版の記録は、利用中のブラウザ内に保存されます。</p><div class="card"><div class="label">YOUR DATA</div><h3 style="font-size:15px">データ管理</h3><p class="small">記録をJSON形式で書き出したり、この端末から削除できます。現時点ではアカウント同期・クラウドバックアップはありません。</p><button class="btn secondary full" onclick="exportData()">記録をエクスポート</button><div style="height:9px"></div><button class="btn ghost full" onclick="if(confirm('この端末に保存された記録をすべて削除しますか？')){localStorage.removeItem(KEY);refresh();toast('端末内の記録を削除しました')} ">端末内の記録を削除</button><div class="divider"></div><div class="label">AI CONNECTION</div><p class="small">AI接続は次段階でサーバー経由で実装します。APIキーをこの画面やブラウザコードに直接保存しないでください。</p><div class="notice">セルフケア・心理教育を目的としたツールです。診断や治療の代替ではありません。強い苦痛や生活への大きな支障が続く場合は、医療・心理の専門家に相談してください。</div></div></div></section>
   </main>
   <nav class="nav"><button class="active" data-view="home" onclick="show('home')"><b>⌂</b>HOME</button><button data-view="analysis" onclick="show('analysis')"><b>◉</b>ANALYSIS</button><button data-view="cbt" onclick="show('cbt')"><b>✎</b>CBT</button><button data-view="companion" onclick="show('companion')"><b>☷</b>AI CHAT</button><button data-view="growth" onclick="show('growth')"><b>⌁</b>GROWTH</button><button data-view="settings" onclick="show('settings')"><b>⚙</b>SETTINGS</button></nav>
 </div><div class="toast" id="toast"></div>
 <script>
-const KEY='insight-cbt-v1';let data=load();function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[]}}catch{return{entries:[]}}}function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='growth')refresh()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}function selected(id){return [...document.querySelectorAll('#'+id+' .chip.selected')].map(x=>x.textContent)}document.querySelectorAll('.chips').forEach(group=>group.addEventListener('click',e=>{if(e.target.classList.contains('chip'))e.target.classList.toggle('selected')}));
+const KEY='insight-cbt-v1';let data=load();function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[]}}catch{return{entries:[]}}}function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='growth'){refresh();renderInsights()}}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}function selected(id){return [...document.querySelectorAll('#'+id+' .chip.selected')].map(x=>x.textContent)}document.querySelectorAll('.chips').forEach(group=>group.addEventListener('click',e=>{if(e.target.classList.contains('chip'))e.target.classList.toggle('selected')}));
 function add(type,details){data.entries.unshift({id:Date.now(),date:new Date().toISOString(),type,...details});persist();toast('記録を保存しました')}
 function saveCheckin(){add('checkin',{moods:selected('moods'),stress:+document.getElementById('stress').value,note:document.getElementById('check-note').value});document.getElementById('check-note').value='';show('home')}
 function analyzePattern(){let s=document.getElementById('a-situation').value,t=document.getElementById('a-thought').value,a=document.getElementById('a-action').value,e=selected('a-emotions');if(!s.trim()){toast('場面を入力してね');return}let out=`<div class="result"><b>今回の整理</b><p><b>きっかけ：</b>${esc(s)}</p><p><b>感情：</b>${e.join('・')||'未選択'}</p><p><b>浮かんだ考え：</b>${esc(t)||'まだ言葉になっていない'}</p><p><b>行動：</b>${esc(a)||'未入力'}</p><hr style="border:0;border-top:1px solid #dfe7e3"><b>次に確かめたいこと</b><p>・行動の直前に、何が一番負担に感じられていた？</p><p>・その行動をした直後、気持ちは一時的に楽になった？ それとも変わらなかった？</p><p>・同じ状況が起きたら、2分だけ試せる行動は何だろう？</p><p class="small">これは回答を整理するための問いで、原因の診断ではありません。記録を重ねて仮説を確かめましょう。</p></div>`;document.getElementById('analysis-result').innerHTML=out;add('analysis',{situation:s,emotions:e,thought:t,action:a});}
@@ -57,6 +73,62 @@ function saveCBT(){let event=document.getElementById('c-event').value;if(!event.
 function sendChat(){let input=document.getElementById('chat-text'),v=input.value.trim();if(!v)return;let chat=document.getElementById('chat');chat.insertAdjacentHTML('beforeend',`<div class="bubble me">${esc(v)}</div><div class="bubble ai">話してくれてありがとう。今の話を少し整理してみよう。<br><br>・その出来事の中で、実際に起きた事実はどこまで？<br>・そのとき一番強かった感情は何だろう？<br>・本当はどうなっていたらよかった？<br><br>まずは、この3つのうち答えやすいものから考えてみて。</div>`);input.value='';chat.scrollTop=chat.scrollHeight;add('chat',{message:v})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function refresh(){data=load();let n=data.entries.length;document.getElementById('entry-count').innerHTML=n+' <span class="sub">records</span>';document.getElementById('progress').style.width=Math.min(100,n*5)+'%';document.getElementById('progress-text').textContent=n?`これまでに${n}件の記録`:'最初の記録から始めよう';document.getElementById('g-total').textContent=n;let checks=data.entries.filter(x=>x.type==='checkin');document.getElementById('g-stress').textContent=checks.length?(checks.reduce((s,x)=>s+x.stress,0)/checks.length).toFixed(1)+'/10':'—';let counts={};checks.forEach(x=>(x.moods||[]).forEach(m=>counts[m]=(counts[m]||0)+1));let max=Math.max(1,...Object.values(counts));document.getElementById('mood-bars').innerHTML=Object.keys(counts).length?Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([m,c])=>`<div class="barrow"><span>${esc(m)}</span><div class="bar"><i style="width:${c/max*100}%"></i></div><strong>${c}</strong></div>`).join(''):'記録が増えると、ここに傾向が表示されます。';document.getElementById('records').innerHTML=n?data.entries.slice(0,8).map(x=>`<div class="record"><strong>${({checkin:'Daily check-in',cbt:'CBT thought record',analysis:'Self analysis',chat:'AI Companion'})[x.type]||x.type}</strong><p>${new Date(x.date).toLocaleString('ja-JP')} · ${esc(x.note||x.event||x.situation||x.message||x.moods?.join('・')||'振り返り')}</p></div>`).join(''):'<div class="small">まだ記録がありません。チェックインやCBTワークから始めよう。</div>'}
+  function renderInsights(){
+  const now = new Date();
+  const days = [];
+
+  for(let i=6;i>=0;i--){
+    const d = new Date(now);
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate()-i);
+    const key = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const entries = data.entries.filter(x=>{
+      const v = new Date(x.date);
+      return v.getFullYear()===d.getFullYear() &&
+        v.getMonth()===d.getMonth() &&
+        v.getDate()===d.getDate() &&
+        x.type==='checkin';
+    });
+    const avg = entries.length
+      ? entries.reduce((s,x)=>s+(Number(x.stress)||0),0)/entries.length
+      : null;
+    days.push({key,label:d.toLocaleDateString('ja-JP',{weekday:'short'}),avg,count:entries.length});
+  }
+
+  const max = 10;
+  document.getElementById('stress-trend').innerHTML =
+    days.some(d=>d.avg!==null)
+    ? days.map(d=>`<div class="barrow"><span>${d.label}</span><div class="bar"><i style="width:${d.avg===null?0:d.avg/max*100}%"></i></div><strong>${d.avg===null?'—':d.avg.toFixed(1)}</strong></div>`).join('')
+    : '直近7日間のチェックイン記録はまだありません。';
+
+  const counts = {};
+  data.entries.filter(x=>x.type==='cbt').forEach(x=>{
+    (x.emotions||[]).forEach(e=>counts[e]=(counts[e]||0)+1);
+  });
+  const emotionMax = Math.max(1,...Object.values(counts));
+  document.getElementById('cbt-emotion-bars').innerHTML =
+    Object.keys(counts).length
+    ? Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6)
+      .map(([e,c])=>`<div class="barrow"><span>${esc(e)}</span><div class="bar"><i style="width:${c/emotionMax*100}%"></i></div><strong>${c}</strong></div>`).join('')
+    : 'CBTワークで感情を記録すると、ここに傾向が表示されます。';
+
+  const week = data.entries.filter(x=>{
+    const diff = now-new Date(x.date);
+    return diff>=0 && diff<7*24*60*60*1000;
+  });
+  const checkins = week.filter(x=>x.type==='checkin');
+  const cbts = week.filter(x=>x.type==='cbt');
+  const avg = checkins.length
+    ? (checkins.reduce((s,x)=>s+(Number(x.stress)||0),0)/checkins.length).toFixed(1)
+    : null;
+
+  document.getElementById('weekly-insight').innerHTML =
+    `<p>直近7日間の記録：<b>${week.length}件</b></p>
+     <p>チェックイン：<b>${checkins.length}件</b></p>
+     <p>CBTワーク：<b>${cbts.length}件</b></p>
+     <p>平均ストレス：<b>${avg===null?'データなし':avg+'/10'}</b></p>
+     <p class="small">記録の数値は状態を振り返るための目安です。良し悪しを評価するものではありません。</p>`;
+}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='insight-cbt-data.json';a.click();URL.revokeObjectURL(url)}
 document.getElementById('today').textContent=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});refresh();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
